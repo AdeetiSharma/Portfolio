@@ -1,105 +1,650 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditi Sharma - Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://code.jquery.com/jquery-2.0.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditi Sharma · Software Engineer</title>
+<meta name="description" content="Aditi Sharma, software engineer in St. John's, Newfoundland. Backend, data and ML: medical supply optimization, AI course generation, full-stack web apps.">
+<meta name="theme-color" content="#F7F3EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aditi Sharma · Software Engineer">
+<meta property="og:description" content="Software engineer in St. John's, NL. Backend, data and ML: medical supply optimization, AI course generation, full-stack web apps.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Cpath d='M12 34 L52 18 L30 50 L27 37 Z' fill='%23F7F3EC'/%3E%3Cpath d='M27 37 L52 18 L30 42 Z' fill='%23D9A441'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F3EC;
+  --paper-2:#EFE8DC;
+  --ink:#1F2A44;
+  --soft:#5E6678;
+  --sea:#3E6E8E;
+  --pine:#4F8273;
+  --gold:#D9A441;
+  --rose:#C8625A;
+  --line:#D9D0C1;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+
+/* top bar + film progress */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(247,243,236,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .row{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:14px 28px}
+.name{font:400 24px/1 var(--serif);text-decoration:none}
+.top nav{display:flex;gap:22px;align-items:center;font-size:14.5px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top nav a.pill{color:var(--paper);background:var(--ink);padding:8px 16px;border-radius:999px}
+.top nav a.pill:hover{background:var(--sea)}
+.reel{display:flex;max-width:1240px;margin:0 auto;padding:0 28px 10px;gap:6px}
+.reel button{flex:1;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:500 11.5px var(--sans);color:var(--soft)}
+.reel button i{display:block;height:3px;border-radius:2px;background:var(--line);margin-bottom:5px;overflow:hidden;position:relative}
+.reel button i b{position:absolute;inset:0;width:0;background:var(--ink)}
+.reel button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.mode{font:600 14px var(--sans);background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.mode:hover{background:var(--paper-2)}
+.hurry{position:fixed;right:22px;bottom:22px;z-index:45;font:500 14px var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:11px 18px;cursor:pointer;box-shadow:0 10px 24px rgba(31,42,68,.12);transition:opacity .25s,transform .25s}
+.hurry b{font-weight:700;border-bottom:1.5px solid var(--gold)}
+.hurry:hover{background:var(--paper-2)}
+.hurry.gone{opacity:0;transform:translateY(12px);pointer-events:none}
+.skills{margin-top:100px}
+.skills h3{font:400 34px var(--serif);margin:0 0 18px}
+.skills dl{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.skills dl div{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--soft)}
+/* quick view: static, scannable, no pinning */
+.quick .scene{height:auto;min-height:0;border-bottom:1px solid var(--line)}
+.quick .stage{position:relative;padding:70px 28px}
+.quick .hero .stage{padding:150px 28px 60px}
+.quick .hero .art,.quick .hint,.quick .reel,.quick .hurry{display:none}
+.quick .dash{opacity:0}
+.quick .crate{opacity:0}
+.quick .art{max-height:360px}
+.quick .end{padding-top:90px}
+/* scenes */
+.scene{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.stage{position:absolute;inset:0;max-width:1240px;margin:0 auto;padding:118px 28px 40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.copy{position:relative;z-index:2}
+.chap{font:500 13px var(--sans);color:var(--sea);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.chap:before{content:"";width:26px;height:1.5px;background:var(--sea)}
+.copy h2{font:400 clamp(2.2rem,4.2vw,3.6rem)/1.04 var(--serif);letter-spacing:-.01em;margin:0 0 18px}
+.copy h2 em{font-style:italic;color:var(--sea)}
+.copy p{margin:0 0 14px;color:var(--soft);max-width:44ch}
+.copy p b{color:var(--ink);font-weight:600}
+.copy ul{margin:4px 0 16px;padding:0;list-style:none;display:grid;gap:8px;max-width:46ch}
+.copy li{position:relative;padding-left:20px;font-size:15.5px}
+.copy li:before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border:1.5px solid var(--sea);border-radius:50%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.tags span{font-size:12.5px;font-weight:600;color:var(--ink);background:var(--paper-2);border-radius:6px;padding:3px 9px}
+.more{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+.more:hover{color:var(--sea)}
+.stat{display:flex;gap:28px;margin:4px 0 16px}
+.stat div{font-size:13px;color:var(--soft);line-height:1.3}
+.stat b{display:block;font:400 40px/1 var(--serif);color:var(--ink)}
+.art{width:100%;height:100%;max-height:72vh;display:block;overflow:visible}
+
+/* svg styling */
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ln.thin{stroke-width:1.3;opacity:.55}
+.ln.sea{stroke:var(--sea)}
+.ln.pine{stroke:var(--pine)}
+.dash{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;opacity:.45}
+.lbl{font:600 14px var(--sans);fill:var(--ink)}
+.lbl.s{font-size:12px;font-weight:500;fill:var(--soft)}
+.serif{font-family:var(--serif)}
+
+/* hero */
+.hero .stage{grid-template-columns:1fr;text-align:left}
+.hero h1{font:400 clamp(3.4rem,9vw,8.4rem)/.95 var(--serif);letter-spacing:-.02em;margin:0;position:relative;z-index:2}
+.hero h1 em{font-style:italic;color:var(--sea)}
+.hero .sub{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--soft);max-width:46ch;margin:26px 0 0;position:relative;z-index:2}
+.hero .sub b{color:var(--ink);font-weight:600}
+.hint{position:absolute;left:28px;bottom:34px;font-size:13.5px;color:var(--soft);display:flex;align-items:center;gap:10px;z-index:2}
+.hint i{width:22px;height:34px;border:1.5px solid var(--soft);border-radius:12px;position:relative}
+.hint i:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--soft);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;max-height:none;z-index:1}
+
+/* ending */
+.end{padding:150px 0 50px;border-top:1px solid var(--line)}
+.end .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.end h2{font:400 clamp(2.6rem,6vw,5.4rem)/1 var(--serif);margin:0;max-width:15ch}
+.end h2 em{font-style:italic;color:var(--sea)}
+.end .lead{color:var(--soft);font-size:1.15rem;max-width:46ch;margin:22px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;border:1.5px solid var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--sea);border-color:var(--sea)}
+/* selected work */
+.work{padding:110px 0 100px;border-top:1px solid var(--line);background:var(--paper)}
+.work .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.work h2{font:400 clamp(2.4rem,4.6vw,4rem)/1 var(--serif);margin:0}
+.work h2 em{font-style:italic;color:var(--sea)}
+.work .head p{margin:0;color:var(--soft);max-width:40ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card-p{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:26px 26px 22px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card-p:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,42,68,.08)}
+.card-p.feature{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.card-p small{font-size:12.5px;color:var(--sea);font-weight:600;letter-spacing:.02em}
+.card-p h3{font:400 32px/1.05 var(--serif);margin:8px 0 10px}
+.card-p p{margin:0 0 12px;color:var(--soft);font-size:15.5px}
+.card-p p b{color:var(--ink);font-weight:600}
+.card-p .tags{margin-top:auto;padding-top:6px}
+.card-p .links{display:flex;gap:18px;margin-top:12px;font-size:14.5px}
+.card-p .links a{text-decoration:none;font-weight:600;border-bottom:1.5px solid var(--gold)}
+.card-p .links a:hover{color:var(--sea)}
+.card-p .note{font-size:13px;color:var(--soft);font-style:italic}
+.card-p .stat{margin:2px 0 14px}
+.shot{background:var(--paper-2);border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot svg{width:88%;height:auto}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer a{text-decoration:none}
+
+@media (max-width:900px){
+  .skills dl{grid-template-columns:1fr}
+  .skills dl div{grid-template-columns:1fr;gap:2px}
+  .top nav a[href='#skills']{display:none}
+  .scene{height:auto;min-height:100vh}
+  .stage{position:relative;grid-template-columns:1fr;gap:6px;padding-top:108px;padding-bottom:56px;align-content:start}
+  .hero .stage{min-height:100vh;align-content:center}
+  .art{max-height:38vh;order:-1}
+  .copy h2{font-size:2.1rem}
+  .copy p{font-size:15.5px}
+  .reel span{display:none!important}
+  .top nav a:not(.pill){display:none}
+  .cards{grid-template-columns:1fr 1fr}
+  .card-p.feature{grid-template-columns:1fr}
+  .work{padding:80px 0 70px}
+}
+@media (max-width:560px){
+  .name{font-size:20px;white-space:nowrap}
+  .mode{padding:6px 11px;font-size:13px;white-space:nowrap}
+  .top nav{gap:8px}
+  .top nav a.pill{padding:7px 12px;font-size:13px}
+  .hurry{left:16px;right:16px;bottom:16px;text-align:center}
+  .stat b{font-size:32px}
+  .copy ul{gap:6px}
+  .copy li{font-size:14.5px}
+  .cards{grid-template-columns:1fr}
+  .card-p{padding:22px 20px 18px}
+  .card-p h3{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint i:after{animation:none}}
+</style>
 </head>
 <body>
-    <div id="particles"></div>
-    <header>
-        <h1>Aditi Sharma</h1>
-        <h2>Software Developer</h2>
-        <p>Recent software engineering graduate with a solid foundation in software design and development. Proficient in JavaScript, C++, with experience in React.js and Node.js through academic projects and internships. Passionate about coding, with a strong work ethic and eagerness to learn. Excited to contribute to dynamic teams and create innovative solutions.</p>
-    </header>
-    
-    <section id="skills">
+
+<header class="top">
+  <div class="row">
+    <a class="name" href="#s0">Aditi Sharma</a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="mode" id="modeBtn" type="button" aria-pressed="false">Quick view</button>
+      <a class="pill" href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="reel" id="reel" aria-label="Chapters"></div>
+</header>
+
+<!-- reusable paper plane -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="plane">
+      <path d="M-26 -2 L26 0 L-26 14 L-14 2 Z" fill="#FFFFFF" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-26 -2 L26 0 L-14 2 Z" fill="#E9E1D2" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-14 2 L-6 10 L-26 14 Z" fill="#D9A441" stroke="#1F2A44" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<button class="hurry" id="hurry" type="button">In a hurry? <b>Switch to quick view</b></button>
+<main>
+  <!-- HERO -->
+  <section class="scene hero" id="s0" data-title="Hello">
+    <svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path id="p0" class="dash" d="M940 640 C 1040 600, 1080 470, 1010 420 S 900 430, 950 340 S 1180 200, 1520 120"/>
+      <circle cx="1240" cy="190" r="44" fill="none" stroke="#D9A441" stroke-width="2" class="ln" style="stroke:#D9A441"/>
+      <path class="ln thin" d="M1150 250 q 30 -18 60 0 q 30 18 60 0"/>
+      <use href="#plane" id="pl0" transform="translate(940 640)"/>
+    </svg>
+    <div class="stage">
+      <div>
+        <h1 id="heroTitle"><span class="hl">Hi, I'm Aditi.</span><br><span class="hl"><em>Here's my story</em></span></h1>
+        <p class="sub">I'm a <b>software engineer</b> in St. John's, Newfoundland. I build systems that help people decide what to do next, from medical supply plans to AI that turns books into courses.</p>
+      </div>
+    </div>
+    <div class="hint"><i></i>Scroll to follow the plane</div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="work" id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="workTitle">Selected <em>work</em></h2>
+        <p>Four projects, from capstone to internship. The story of how I got here follows below.</p>
+      </div>
+      <div class="cards">
+        <article class="card-p feature">
+          <div>
+            <small>Capstone · 2026 · 2-person team</small>
+            <h3>NorthMedFlow</h3>
+            <p>When stock is short and flights are few, which remote Northern community gets medicine first? A decision-support tool that forecasts demand, predicts stockout and disruption risk, and plans every shipment.</p>
+            <p><b>My part:</b> the optimization engine (PuLP), the stockout-risk model, a simulation comparing our plans with simpler baselines, the Supabase schema, and the first dashboard with its Canada risk map.</p>
+            <div class="stat"><div><b>319</b>automated tests</div><div><b>3</b>ML models</div></div>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>PuLP</span><span>scikit-learn</span><span>React</span><span>Supabase</span></div>
+            <div class="links"><a href="https://github.com/tomisiiiin/NorthMedFlow" target="_blank" rel="noopener">View repo</a><a href="#s4">Read the story</a></div>
+          </div>
+          <!-- To show a real screenshot, replace the <svg> below with: <img src="northmedflow.png" alt="NorthMedFlow dashboard"> -->
+          <div class="shot">
+            <svg viewBox="0 0 700 440" aria-hidden="true">
+              <path class="ln thin" d="M40 400 C 80 320, 60 250, 130 210 S 240 130, 330 140 S 470 70, 560 100 S 680 170, 660 280 S 560 420, 420 425 S 160 440, 40 400"/>
+              <rect x="95" y="345" width="30" height="30" rx="5" fill="#1F2A44"/>
+              <path class="ln thin" d="M110 360 Q 220 260 300 190"/><path class="ln thin" d="M110 360 Q 330 290 470 145"/>
+              <path class="ln thin" d="M110 360 Q 380 370 580 260"/><path class="ln thin" d="M110 360 Q 300 420 450 375"/>
+              <circle cx="300" cy="190" r="12" fill="#4F8273" stroke="#1F2A44" stroke-width="2"/>
+              <circle cx="470" cy="145" r="12" fill="#4F8273" stroke="#1F2A44" stroke-width="2"/>
+              <circle cx="580" cy="260" r="12" fill="#D9A441" stroke="#1F2A44" stroke-width="2"/>
+              <circle cx="450" cy="375" r="12" fill="#C8625A" stroke="#1F2A44" stroke-width="2"/>
+              <text x="470" y="118" class="lbl s" text-anchor="middle">ship first</text>
+            </svg>
+          </div>
+        </article>
+        <article class="card-p">
+          <small>Internship · OA Dynasty · 2026</small>
+          <h3>Book-to-Course Studio</h3>
+          <p>Drafts course modules, exercises and quizzes from approved books. Every section cites its source page, and a person approves it before learners see it.</p>
+          <p><b>My part:</b> the AI generation workflows and the review interface for editing, validating, approving and previewing courses.</p>
+          <div class="tags"><span>LLMs</span><span>RAG</span><span>Python</span><span>REST APIs</span></div>
+          <div class="links"><a href="#s5">Read the story</a><span class="note">Code and screens are private</span></div>
+        </article>
+        <article class="card-p">
+          <small>Team project · 2025 · 7 engineers</small>
+          <h3>MUN Marketplace</h3>
+          <p>A buy-and-sell marketplace just for Memorial students, with listings, ratings, checkout and live chat between buyers and sellers.</p>
+          <p><b>My part:</b> backend services and APIs for sign-up, listings, profiles and chat, with Jest and Playwright tests and a Docker Compose setup.</p>
+          <div class="tags"><span>TypeScript</span><span>NestJS</span><span>React</span><span>MySQL</span><span>Docker</span></div>
+          <div class="links"><a href="https://github.com/chloielam/MunMarketplace" target="_blank" rel="noopener">View repo</a></div>
+        </article>
+        <article class="card-p">
+          <small>Team project · 2026 · 3 engineers</small>
+          <h3>Review Guard</h3>
+          <p>Flags likely fake product reviews across a dataset of about 50,000, using what a review says and signals like rating and purchase verification.</p>
+          <p><b>My part:</b> the text-processing pipeline and model comparison (Logistic Regression, SGD, calibrated SVM) on precision, recall and F1.</p>
+          <div class="tags"><span>Python</span><span>scikit-learn</span><span>NLTK</span><span>Flask</span></div>
+          <div class="links"><a href="https://github.com/Review-Guard/Review" target="_blank" rel="noopener">View repo</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 CURIOSITY -->
+  <section class="scene" id="s1" data-title="First job">
+    <div class="stage">
+      <div class="copy">
+        <div class="chap">Chapter 1 · First job</div>
+        <h2>My first real codebase taught me <em>how software ships.</em></h2>
+        <p>Before moving to Canada, I spent six months as a <b>Software Developer Intern at Numitech Solutions</b> (Jan – Jul 2025), working on a live web product with a small development team.</p>
+        <ul>
+          <li>Shipped features across React screens and Node.js services, including database-backed workflows</li>
+          <li>Connected and tested REST endpoints, then traced bugs from the UI down to the server</li>
+          <li>Turned requirements from the team into working, tested features</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>React</span><span>Node.js</span><span>REST APIs</span></div>
+      </div>
+      <svg class="art" viewBox="0 0 700 520" aria-hidden="true">
+        <path class="ln draw" d="M140 330 h420 v-230 a14 14 0 0 0 -14 -14 h-392 a14 14 0 0 0 -14 14 z"/>
+        <path class="ln draw" d="M100 330 h500 l-30 40 h-440 z"/>
+        <g class="code">
+          <rect x="176" y="120" width="120" height="10" rx="5" fill="#3E6E8E"/>
+          <rect x="196" y="146" width="200" height="10" rx="5" fill="#D9D0C1"/>
+          <rect x="196" y="172" width="150" height="10" rx="5" fill="#4F8273"/>
+          <rect x="196" y="198" width="240" height="10" rx="5" fill="#D9D0C1"/>
+          <rect x="176" y="224" width="90" height="10" rx="5" fill="#3E6E8E"/>
+          <rect x="196" y="250" width="180" height="10" rx="5" fill="#D9A441"/>
+          <rect x="176" y="276" width="60" height="10" rx="5" fill="#3E6E8E"/>
+        </g>
+        <g class="pop"><rect x="470" y="40" width="170" height="54" rx="10" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/><text x="490" y="73" class="lbl">React UI</text></g>
+        <g class="pop"><rect x="500" y="130" width="170" height="54" rx="10" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/><text x="520" y="163" class="lbl">GET /api ✓ 200</text></g>
+        <g class="pop"><rect x="20" y="400" width="210" height="54" rx="10" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/><text x="40" y="433" class="lbl">Bug fixed · shipped</text></g>
+        <path id="p1" class="dash" d="M-60 470 C 120 520, 300 480, 360 420 S 420 300, 560 290 S 700 120, 760 -20"/>
+        <use href="#plane" class="plane"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2 NEW COAST -->
+  <section class="scene" id="s2" data-title="A new coast">
+    <div class="stage">
+      <div class="copy">
+        <div class="chap">Chapter 2 · A new coast</div>
+        <h2>Then I moved to <em>St. John's, Newfoundland.</em></h2>
+        <p>I started a <b>Master's in Software Engineering at Memorial University</b>, where the projects got bigger, the teams got real, and the problems started to matter.</p>
+      </div>
+      <svg class="art" viewBox="0 0 700 520" aria-hidden="true">
+        <path class="ln sea draw" d="M0 380 q 35 -16 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0"/>
+        <path class="ln sea thin draw" d="M30 420 q 35 -16 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0"/>
+        <path class="ln sea thin draw" d="M0 460 q 35 -16 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0 t 70 0"/>
+        <path class="ln draw" d="M480 370 q 60 -70 220 -60"/>
+        <path class="ln draw" d="M560 330 l 12 -150 h 30 l 12 150"/>
+        <path class="ln draw" d="M566 260 h 42 M570 220 h 34"/>
+        <rect x="570" y="150" width="34" height="30" rx="3" fill="#D9A441" stroke="#1F2A44" stroke-width="2"/>
+        <path class="ln draw" d="M564 150 l 23 -22 l 23 22"/>
+        <path class="beam" d="M587 165 L 330 110 L 330 220 Z" fill="#D9A441" opacity=".18"/>
+        <g class="houses">
+          <rect x="470" y="300" width="22" height="26" fill="#C8625A" stroke="#1F2A44" stroke-width="1.5"/>
+          <rect x="494" y="292" width="22" height="34" fill="#3E6E8E" stroke="#1F2A44" stroke-width="1.5"/>
+          <rect x="518" y="298" width="22" height="28" fill="#D9A441" stroke="#1F2A44" stroke-width="1.5"/>
+        </g>
+        <text x="600" y="420" class="lbl serif" style="font:italic 400 26px var(--serif)" text-anchor="middle">St. John's</text>
+        <path id="p2" class="dash" d="M-60 140 C 120 60, 260 220, 380 180 S 520 120, 560 250 S 470 330, 500 300"/>
+        <use href="#plane" class="plane"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3 TEAMS -->
+  <section class="scene" id="s3" data-title="Teams">
+    <div class="stage">
+      <div class="copy">
+        <div class="chap">Chapter 3 · Teams</div>
+        <h2>I learned that good software is <em>built together.</em></h2>
+        <ul>
+          <li><b>MUN Marketplace</b>, a 7-person team: I built NestJS services and REST APIs behind sign-up (MUN emails only), listings, profiles and live Socket.io chat, tested them with Jest and Playwright, and packaged the whole stack with Docker Compose.</li>
+          <li><b>Review Guard</b>, a 3-person team: I built a pipeline that sorts ~50K reviews into genuine or likely fake from text (TF-IDF) and signals like rating and purchase verification, then compared three model types on precision, recall and F1.</li>
+        </ul>
+        <div class="tags"><span>TypeScript</span><span>NestJS</span><span>React</span><span>MySQL</span><span>Docker</span><span>Python</span><span>scikit-learn</span></div>
+        <a class="more" href="https://github.com/chloielam/MunMarketplace" target="_blank" rel="noopener">Marketplace repo</a> &nbsp;&nbsp; <a class="more" href="https://github.com/Review-Guard/Review" target="_blank" rel="noopener">Review Guard repo</a>
+      </div>
+      <svg class="art" viewBox="0 0 700 520" aria-hidden="true">
+        <g class="net">
+          <path class="ln thin draw" d="M150 120 L260 80 L370 130 L330 240 L200 250 L150 120 M260 80 L330 240 M200 250 L370 130 M260 80 L270 175 L330 240 M150 120 L270 175 L370 130 M200 250 L270 175"/>
+        </g>
+        <g class="people">
+          <circle cx="150" cy="120" r="16" fill="#3E6E8E" stroke="#1F2A44" stroke-width="2"/>
+          <circle cx="260" cy="80" r="16" fill="#4F8273" stroke="#1F2A44" stroke-width="2"/>
+          <circle cx="370" cy="130" r="16" fill="#C8625A" stroke="#1F2A44" stroke-width="2"/>
+          <circle cx="330" cy="240" r="16" fill="#D9A441" stroke="#1F2A44" stroke-width="2"/>
+          <circle cx="200" cy="250" r="16" fill="#3E6E8E" stroke="#1F2A44" stroke-width="2"/>
+          <circle cx="270" cy="175" r="22" fill="#1F2A44" stroke="#1F2A44" stroke-width="2"/>
+          <text x="270" y="181" text-anchor="middle" style="font:600 13px var(--sans);fill:#F7F3EC">me</text>
+          <circle cx="430" cy="210" r="16" fill="#4F8273" stroke="#1F2A44" stroke-width="2"/>
+        </g>
+        <text x="150" y="300" class="lbl s">MUN Marketplace · 7 engineers</text>
+        <g class="chat">
+          <rect x="470" y="40" width="210" height="140" rx="14" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/>
+          <g class="bub b1"><rect x="486" y="58" width="128" height="28" rx="12" fill="#EFE8DC"/><text x="498" y="77" class="lbl s" style="font-size:11.5px">Still available?</text></g>
+          <g class="bub b2"><rect x="540" y="94" width="124" height="28" rx="12" fill="#3E6E8E"/><text x="552" y="113" style="font:500 11.5px var(--sans);fill:#fff">Yes, pick up today</text></g>
+          <g class="stars"><text x="486" y="160" style="font:600 15px var(--sans);fill:#D9A441">★★★★★</text><text x="572" y="159" class="lbl s" style="font-size:11.5px">seller 4.9</text></g>
+        </g>
+        <g class="card">
+          <rect x="300" y="330" width="360" height="150" rx="14" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/>
+          <text x="324" y="366" class="lbl s">"Best product ever!!! Buy it now!!!"</text>
+          <rect x="324" y="386" width="230" height="10" rx="5" fill="#EFE8DC"/>
+          <rect class="meter" x="324" y="386" width="200" height="10" rx="5" fill="#C8625A"/>
+          <text x="568" y="396" class="lbl" style="font-size:13px">fake 0.87</text>
+          <text x="324" y="436" class="lbl s">"Sleeves run a little long."</text>
+          <rect x="324" y="450" width="230" height="10" rx="5" fill="#EFE8DC"/>
+          <rect class="meter" x="324" y="450" width="28" height="10" rx="5" fill="#4F8273"/>
+          <text x="568" y="460" class="lbl" style="font-size:13px">real 0.12</text>
+        </g>
+        <path id="p3" class="dash" d="M-60 60 C 80 40, 120 160, 210 200 S 360 160, 430 210 S 560 300, 480 320 S 420 520, 760 560"/>
+        <use href="#plane" class="plane"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 4 PURPOSE -->
+  <section class="scene" id="s4" data-title="Purpose">
+    <div class="stage">
+      <div class="copy">
+        <div class="chap">Chapter 4 · Purpose</div>
+        <h2>Then I found the problem <em>I care about.</em></h2>
+        <p>When stock is short and flights are few, which remote community gets medicine first? With my capstone partner I built <b>NorthMedFlow</b> to answer that.</p>
+        <ul>
+          <li>I built the optimization engine (PuLP) that protects vital stock first</li>
+          <li>I trained the stockout-risk model and tested it against classic baselines</li>
+          <li>I wrote plain-language explanations of why each item ships first</li>
+        </ul>
+        <div class="stat"><div><b class="count" data-count="319">319</b>automated tests</div><div><b>3</b>ML models</div></div>
+        <a class="more" href="https://github.com/tomisiiiin/NorthMedFlow" target="_blank" rel="noopener">NorthMedFlow repo</a>
+      </div>
+      <svg class="art" viewBox="0 0 700 520" aria-hidden="true">
+        <path class="ln thin draw" d="M40 470 C 80 380, 60 300, 130 250 S 240 160, 330 170 S 470 90, 560 120 S 680 200, 660 320 S 560 470, 420 480 S 160 500, 40 470"/>
+        <rect x="95" y="400" width="34" height="34" rx="5" fill="#1F2A44"/>
+        <text x="112" y="460" class="lbl s" text-anchor="middle">Hub</text>
+        <path class="route ln thin" d="M112 417 Q 220 300 300 220"/>
+        <path class="route ln thin" d="M112 417 Q 330 330 470 170"/>
+        <path class="route ln thin" d="M112 417 Q 380 420 580 300"/>
+        <path class="route ln thin" d="M112 417 Q 300 470 450 420"/>
+        <circle class="town" cx="300" cy="220" r="12" fill="#C8625A" stroke="#1F2A44" stroke-width="2"/>
+        <circle class="town" cx="470" cy="170" r="12" fill="#C8625A" stroke="#1F2A44" stroke-width="2"/>
+        <circle class="town" cx="580" cy="300" r="12" fill="#D9A441" stroke="#1F2A44" stroke-width="2"/>
+        <circle class="town" cx="450" cy="420" r="12" fill="#D9A441" stroke="#1F2A44" stroke-width="2"/>
+        <g class="crate"><rect x="-9" y="-9" width="18" height="18" rx="2" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/><path d="M-4 0h8M0 -4v8" stroke="#C8625A" stroke-width="2"/></g>
+        <text x="470" y="140" class="lbl s" text-anchor="middle">ship first</text>
+        <path id="p4" class="dash" d="M-60 300 C 60 200, 160 420, 112 417 S 250 240, 300 205 S 420 130, 470 155 S 620 240, 590 290 S 680 520, 780 560"/>
+        <use href="#plane" class="plane"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5 NOW -->
+  <section class="scene" id="s5" data-title="Now">
+    <div class="stage">
+      <div class="copy">
+        <div class="chap">Chapter 5 · Now</div>
+        <h2>Now, I'm interning at <em>OA Dynasty.</em></h2>
+        <p>I'm an <b>AI Software Developer Intern</b> working on AI-assisted content creation with a small intern team. My main project is a <b>Book-to-Course Studio</b>, a tool that drafts course modules, exercises and quizzes from approved books. Each section links back to its source, and a person reviews it before it is used.</p>
+        <div class="tags"><span>LLMs</span><span>RAG</span><span>Prompt design</span><span>Supabase</span></div>
+      </div>
+      <svg class="art" viewBox="0 0 700 520" aria-hidden="true">
+        <path class="ln draw" d="M90 360 Q 210 320 330 360 V 160 Q 210 120 90 160 Z"/>
+        <path class="ln draw" d="M330 360 Q 450 320 570 360 V 160 Q 450 120 330 160"/>
+        <path class="ln thin draw" d="M120 190 Q 210 165 300 190 M120 220 Q 210 195 300 220 M120 250 Q 210 225 300 250 M120 280 Q 210 255 300 280"/>
+        <g class="mods">
+          <g><rect x="380" y="60" width="230" height="44" rx="10" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/><text x="398" y="88" class="lbl" style="font-size:13.5px">Module 3.1 · Core ideas</text></g>
+          <g><rect x="410" y="116" width="230" height="44" rx="10" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/><text x="428" y="144" class="lbl" style="font-size:13.5px">Reflection exercise</text></g>
+          <g><rect x="380" y="172" width="230" height="44" rx="10" fill="#fff" stroke="#1F2A44" stroke-width="1.6"/><text x="398" y="200" class="lbl" style="font-size:13.5px">Quiz · 5 questions</text></g>
+          <g><rect x="410" y="228" width="230" height="44" rx="10" fill="#EFE8DC" stroke="#1F2A44" stroke-width="1.6" stroke-dasharray="5 5"/><text x="428" y="256" class="lbl s">Waiting for human review</text></g>
+        </g>
+        <text x="210" y="410" class="lbl s" text-anchor="middle">approved book · p. 41</text>
+        <path id="p5" class="dash" d="M-60 120 C 80 60, 160 220, 220 200 S 340 80, 420 110 S 600 120, 640 200 S 400 420, 330 300"/>
+        <use href="#plane" class="plane"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- NEXT CHAPTER -->
+  <section class="end" id="contact" data-title="Next">
+    <div class="wrap">
+      <div class="chap">Chapter 6 · Next</div>
+      <h2>The next chapter could be <em>with your team.</em></h2>
+      <p class="lead">I'm looking for software engineering roles where backend, data and ML meet real people. I'd love to hear about what you're building.</p>
+      <div class="btns">
+        <a class="btn solid" href="mailto:asharma25@mun.ca">asharma25@mun.ca</a>
+        <a class="btn" href="https://www.linkedin.com/in/aditi-s-984223172" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/AdeetiSharma" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+
+      <div class="skills" id="skills">
         <h3>Skills</h3>
-        <div class="skill-category">
-            <h4>Programming Languages</h4>
-            <p>C, C++, HTML, JavaScript, MERN</p>
-        </div>
-        <div class="skill-category">
-            <h4>Tools and Technologies</h4>
-            <p>Android Studio, VSCode, GitHub, Eclipse</p>
-        </div>
-        <div class="skill-category">
-            <h4>Technical Electives</h4>
-            <p>DSA, OOPs, DBMS, Networking, Operating System, Cloud Services</p>
-        </div>
-        <div class="skill-category">
-            <h4>Soft Skills</h4>
-            <p>Communication, Problem-solving, Teamwork, Adaptability, Time Management</p>
-        </div>
-    </section>
+        <dl>
+          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, C++, PHP</dd></div>
+          <div><dt>Backend</dt><dd>FastAPI, NestJS, Node.js, Express, Flask, REST APIs, authentication, Socket.io</dd></div>
+          <div><dt>Frontend</dt><dd>React, Vite, HTML and CSS, MERN stack, data dashboards</dd></div>
+          <div><dt>AI, ML and optimization</dt><dd>LLM APIs (Gemini), RAG, prompt engineering, scikit-learn, NLTK, pandas, NumPy, PuLP</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, Supabase, MySQL, MongoDB</dd></div>
+          <div><dt>Testing</dt><dd>pytest, Jest, Vitest, Playwright; unit, integration, regression and API testing</dd></div>
+          <div><dt>Tools and delivery</dt><dd>Git and GitHub, GitHub Actions, Docker, Postman, Jira</dd></div>
+          <div><dt>Ways of working</dt><dd>Agile/Scrum, requirements analysis, technical documentation</dd></div>
+        </dl>
+      </div>
+      <footer><span>© 2026 Aditi Sharma · St. John's, NL</span><a href="#s0">Watch it again ↑</a></footer>
+    </div>
+  </section>
+</main>
 
-    <section id="projects">
-        <h3>Projects</h3>
-        <div class="project">
-            <h4>Memories</h4>
-            <p>Designed for users to seamlessly share photos with close friends. It offers a streamlined experience with a profile page, feed, and a contact page. Users can easily upload their photos, connect with friends with a focus on simplicity and secure access.</p>
-            <a href="https://github.com/AdeetiSharma/Memories.git" target="_blank" class="source-code-btn">View Source Code</a>
-        </div>
-        <div class="project">
-            <h4>Pinterest Clone</h4>
-            <p>Developed a Pinterest clone application using Node.js, Express, and MongoDB, featuring secure user authentication with password and a user-friendly interface for profile management to enable easy personalization of account information.</p>
-            <a href="https://github.com/AdeetiSharma/Pinterest-Clone.git" target="_blank" class="source-code-btn">View Source Code</a>
-        </div>
-        <div class="project">
-            <h4>Barber Shop</h4>
-            <p>Developed a barber shop website using PHP and MySQL, featuring secure user authentication with encrypted password storage and an intuitive interface for online appointment booking.</p>
-            <a href="https://github.com/AdeetiSharma/Barber-Shop.git" target="_blank" class="source-code-btn">View Source Code</a>
-        </div>
-    </section>
-    
-    <section id="contact">
-        <h3>Contact Me</h3>
-        <form id="contact-form">
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <textarea placeholder="Your Message" required></textarea>
-            <button type="submit">Send Message</button>
-        </form>
-        <div class="contact-info">
-            <p>LinkedIn: <a href="https://linkedin.com/in/aditi-s-984223172" target="_blank">aditi-s-984223172</a></p>
-            <p>Email: <a href="mailto:aditisharmapctebtech21@gmail.com">aditisharmapctebtech21@gmail.com</a></p>
-            <p>Phone No: 7888370463</p>
-            <p><a href="resume.pdf" download>Download My Resume</a></p>
-        </div>
-    </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script>
+/* chapter reel */
+const scenes=[...document.querySelectorAll("[data-title]")];
+const reel=document.getElementById("reel");
+scenes.forEach(s=>{
+  const b=document.createElement("button");
+  b.innerHTML=`<i><b></b></i><span>${s.dataset.title}</span>`;
+  b.setAttribute("aria-label","Go to "+s.dataset.title);
+  b.onclick=()=>s.scrollIntoView({behavior:"smooth"});
+  reel.appendChild(b);
+});
+const fills=[...reel.querySelectorAll("b")];
 
-    <footer>
-        <p>&copy; 2024 Aditi Sharma. All rights reserved.</p>
-    </footer>
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let saved=null; try{saved=localStorage.getItem("view");}catch(e){}
+const param=new URLSearchParams(location.search).get("view");
+const quick=reduce||!(param==="story"||(!param&&saved==="story"));
+if(quick) document.body.classList.add("quick");
+const modeBtn=document.getElementById("modeBtn");
+modeBtn.textContent=quick?"Story view":"Quick view";
+modeBtn.setAttribute("aria-pressed",quick);
+function setMode(q){
+  try{localStorage.setItem("view",q?"quick":"story");}catch(e){}
+  const u=new URL(location.href); u.searchParams.set("view",q?"quick":"story"); u.hash=""; location.href=u.toString();
+}
+modeBtn.onclick=()=>setMode(!quick);
+document.getElementById("hurry").onclick=()=>setMode(true);
+addEventListener("scroll",()=>document.getElementById("hurry").classList.toggle("gone",scrollY>innerHeight*2.5),{passive:true});
+const G=!!window.gsap;
 
-    <script src="script.js"></script>
-    <script>
-        particlesJS("particles", {
-            "particles": {
-                "number": { "value": 40, "density": { "enable": true, "value_area": 800 }},
-                "color": { "value": "#ffffff" },
-                "shape": {
-                    "type": "circle",
-                    "stroke": { "width": 0, "color": "#000000" },
-                    "polygon": { "nb_sides": 5 },
-                    "image": { "src": "img/github.svg", "width": 100, "height": 100 }
-                },
-                "opacity": { "value": 0.5, "random": false },
-                "size": { "value": 3, "random": true },
-                "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
-                "move": { "enable": true, "speed": 6 }
-            },
-            "interactivity": {
-                "events": {
-                    "onhover": { "enable": true, "mode": "repulse" },
-                    "onclick": { "enable": true, "mode": "push" }
-                }
-            },
-            "retina_detect": true
-        });
-    </script>
+if(G){ gsap.registerPlugin(ScrollTrigger,MotionPathPlugin); }
+
+/* scene-specific actors */
+var scenes_extra={
+  "#s1":(tl,s)=>{
+    tl.from(s.querySelectorAll(".code rect"),{scaleX:0,transformOrigin:"left center",stagger:.05,duration:.2},.2)
+      .from(s.querySelectorAll(".pop"),{scale:0,opacity:0,transformOrigin:"center",stagger:.15,duration:.25,ease:"back.out(2)"},.7);
+  },
+  "#s2":(tl,s)=>{
+    tl.from(s.querySelectorAll(".houses rect"),{y:30,opacity:0,stagger:.08,duration:.25},.5)
+      .fromTo(s.querySelector(".beam"),{rotate:-25,svgOrigin:"587 165",opacity:0},{rotate:25,svgOrigin:"587 165",opacity:.22,duration:1.2},.4);
+  },
+  "#s3":(tl,s)=>{
+    tl.from(s.querySelectorAll(".people > *"),{scale:0,transformOrigin:"center",stagger:.05,duration:.2,ease:"back.out(2)"},.15)
+      .from(s.querySelector(".card"),{y:40,opacity:0,duration:.3},.7)
+      .from(s.querySelectorAll(".meter"),{attr:{width:0},stagger:.15,duration:.4},.85);
+  },
+  "#s4":(tl,s)=>{
+    const routes=[...s.querySelectorAll(".route")], towns=[...s.querySelectorAll(".town")], crate=s.querySelector(".crate");
+    routes.forEach((r,i)=>{const L=r.getTotalLength();r.style.strokeDasharray=L;r.style.strokeDashoffset=L;tl.to(r,{strokeDashoffset:0,duration:.35},.25+i*.12);});
+    gsap.set(crate,{opacity:0});
+    towns.forEach((t,i)=>tl.to(t,{attr:{fill:"#4F8273"},duration:.12},.85+i*.15));
+    tl.to(crate,{opacity:1,duration:.05},.8)
+      .to(crate,{motionPath:{path:routes[1],align:routes[1],alignOrigin:[.5,.5]},duration:.7},.8)
+      .to(crate,{opacity:0,duration:.1},1.5);
+    const c=s.querySelector(".count"),o={v:0};
+    tl.to(o,{v:319,duration:.6,onUpdate:()=>c.textContent=Math.round(o.v)},.3);
+  },
+  "#s5":(tl,s)=>{
+    tl.from(s.querySelectorAll(".mods > g"),{x:-120,opacity:0,stagger:.15,duration:.3,ease:"power2.out"},.5);
+  }
+};
+
+if(G && !quick){
+  const prep=el=>{const L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=L;return el;};
+
+  /* hero: opening shot */
+  gsap.timeline({defaults:{ease:"power3.out"}})
+    .from("#heroTitle .hl",{y:60,opacity:0,duration:1.1,stagger:.18})
+    .from(".hero .sub",{y:20,opacity:0,duration:.8},"-=.6")
+    .from("#pl0",{opacity:0,scale:.4,transformOrigin:"center",duration:.6,ease:"back.out(2)"},"-=.4")
+    .from(".hint",{opacity:0,duration:.6},"-=.2");
+  gsap.to("#pl0",{y:-8,duration:1.4,yoyo:true,repeat:-1,ease:"sine.inOut"});
+  const heroTl=gsap.timeline({scrollTrigger:{trigger:"#s0",start:"top top",end:"+=55%",scrub:.35,pin:true}});
+  heroTl.to("#pl0",{motionPath:{path:"#p0",align:"#p0",alignOrigin:[.5,.5],autoRotate:true},ease:"power1.in",duration:1},0)
+        .to(".hero .stage",{y:-80,opacity:.0,duration:.8},.2)
+        .to(".hint",{opacity:0,duration:.2},0);
+
+  /* each chapter = one pinned scene, scrubbed like a film */
+  ["#s1","#s2","#s3","#s4","#s5"].forEach(id=>{
+    const s=document.querySelector(id), plane=s.querySelector(".plane"), path=s.querySelector("[id^=p]");
+    const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:s,start:"top top",end:"+=85%",scrub:.35,pin:true}});
+    tl.from(s.querySelectorAll(".copy > *"),{y:40,opacity:0,stagger:.08,duration:.35,ease:"power2.out"},0);
+    s.querySelectorAll(".draw").forEach((d,i)=>tl.to(prep(d),{strokeDashoffset:0,duration:.5},.05+i*.04));
+    tl.to(plane,{motionPath:{path:path,align:path,alignOrigin:[.5,.5],autoRotate:true},duration:1.6,ease:"power1.inOut"},0);
+    scenes_extra[id]&&scenes_extra[id](tl,s);
+    tl.to({},{duration:.2});
+  });
+}
+
+
+/* quick view: each drawing plays once as it scrolls into view, then rests */
+if(G && quick && !reduce){
+  const once=(scene,build)=>{
+    const tl=gsap.timeline({paused:true}); build(tl,scene);
+    ScrollTrigger.create({trigger:scene,start:"top 70%",once:true,onEnter:()=>tl.play()});
+  };
+  // the paper plane makes one flight across each chapter, then lands out of frame
+  ["#s1","#s2","#s3","#s4","#s5"].forEach(id=>{
+    const s=document.querySelector(id), plane=s.querySelector(".plane"), path=s.querySelector(".dash");
+    gsap.set(plane,{opacity:0});
+    once(s,tl=>tl.to(plane,{opacity:1,duration:.3})
+      .to(plane,{motionPath:{path,align:path,alignOrigin:[.5,.5],autoRotate:true},duration:3.2,ease:"power1.inOut"},0)
+      .to(plane,{opacity:0,duration:.4},2.9));
+  });
+  once(document.querySelector("#s1"),(tl,s)=>{
+    tl.fromTo(s.querySelectorAll(".code rect"),{scaleX:0,transformOrigin:"left center"},{scaleX:1,duration:.35,stagger:.12,ease:"power2.out"})
+      .from(s.querySelectorAll(".pop"),{scale:.6,opacity:0,transformOrigin:"center",duration:.35,stagger:.2,ease:"back.out(2)"},.5);
+  });
+  once(document.querySelector("#s2"),(tl,s)=>{
+    tl.fromTo(s.querySelector(".beam"),{rotate:-14,svgOrigin:"587 165",opacity:0},{rotate:6,svgOrigin:"587 165",opacity:.18,duration:1.6,ease:"sine.out"})
+      .from(s.querySelectorAll(".houses rect"),{y:16,opacity:0,duration:.35,stagger:.12},.3);
+  });
+  once(document.querySelector("#s3"),(tl,s)=>{
+    tl.from(s.querySelectorAll(".people circle, .people text"),{scale:0,transformOrigin:"center",duration:.3,stagger:.06,ease:"back.out(2)"})
+      .fromTo(s.querySelectorAll(".bub"),{opacity:0,y:8},{opacity:1,y:0,duration:.4,stagger:.5},.4)
+      .fromTo(s.querySelector(".stars"),{opacity:0},{opacity:1,duration:.4},1.3)
+      .fromTo(s.querySelectorAll(".meter"),{attr:{width:0}},{attr:{width:(i)=>i?28:200},duration:.9,stagger:.25,ease:"power2.out"},.6);
+  });
+  once(document.querySelector("#s4"),(tl,s)=>{
+    const routes=[...s.querySelectorAll(".route")], towns=[...s.querySelectorAll(".town")], crate=s.querySelector(".crate");
+    routes.forEach((r,i)=>{const L=r.getTotalLength();gsap.set(r,{strokeDasharray:L,strokeDashoffset:L});tl.to(r,{strokeDashoffset:0,duration:.5,ease:"power1.out"},i*.15);});
+    tl.set(crate,{opacity:1},.7)
+      .to(crate,{motionPath:{path:routes[1],align:routes[1],alignOrigin:[.5,.5]},duration:1,ease:"power1.inOut"},.7)
+      .set(crate,{opacity:0},1.7);
+    towns.forEach((t,i)=>tl.to(t,{attr:{fill:"#4F8273"},duration:.2},1.6+i*.15));
+    const c=s.querySelector(".count"),o={v:0};
+    tl.to(o,{v:319,duration:1,ease:"power1.out",onUpdate:()=>c.textContent=Math.round(o.v)},.2);
+  });
+  once(document.querySelector("#s5"),(tl,s)=>{
+    tl.fromTo(s.querySelectorAll(".mods > g"),{x:-40,opacity:0},{x:0,opacity:1,duration:.45,stagger:.3,ease:"power2.out"})
+      .to(s.querySelector(".mods > g:last-child rect"),{attr:{fill:"#DDEBE3"},duration:.4},"+=.5");
+  });
+}
+
+/* chapter progress (created after the pins so it measures real scroll distance) */
+if(G && !quick){
+  scenes.forEach((s,i)=>{
+    ScrollTrigger.create({trigger:s,start:"top top",end:()=>"+="+(s.offsetHeight+(s.classList.contains("end")?0:(ScrollTrigger.getAll().find(t=>t.pin===s)?.end-ScrollTrigger.getAll().find(t=>t.pin===s)?.start||0))),
+      onUpdate:st=>fills[i].style.width=(st.progress*100)+"%",onLeave:()=>fills[i].style.width="100%",onLeaveBack:()=>fills[i].style.width="0%"});
+  });
+  ScrollTrigger.refresh();
+}
+</script>
 </body>
 </html>
